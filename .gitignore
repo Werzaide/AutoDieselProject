@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated builds
+/build/
+/dist/
+
+# Private workbooks and local configuration
+*.xls
+*.xlsx
+*.xlsm
+.env
+.env.*
+*.log

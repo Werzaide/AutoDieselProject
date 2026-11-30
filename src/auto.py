@@ -20,11 +20,15 @@ current_month = now.month
 month_name = months[current_month]
 formatted_month = f"{current_month:02d}"
 
-# Paths
-xls_file = r"Z:\17-Portarias\Aveiro\Transactions.xls"
-xlsx_file = r"Z:\17-Portarias\Aveiro\Transactions.xlsx"
-diesel_file = fr"Z:\17-Portarias\Aveiro\Registo Diários\Registo de Gasoleo Diario\GASOLEO {current_year}\{current_month} -Gasoleo {month_name} {current_year}\1 -Gasoleo {current_year}.xlsx"
-adblue_file = fr"Z:\17-Portarias\Aveiro\Registo Diários\Registo de AdBlue Diario\Adblue {current_year}\{current_month} registo de AdBlue {month_name} {current_year}.xlsx"
+# Configure the root directory for your own installation.
+base_dir = os.environ.get("AUTODIESEL_BASE_DIR")
+if not base_dir:
+    raise SystemExit("Set AUTODIESEL_BASE_DIR to the directory containing the transaction file and report folders.")
+
+xls_file = os.path.join(base_dir, r"Transactions.xls")
+xlsx_file = os.path.join(base_dir, r"Transactions.xlsx")
+diesel_file = os.path.join(base_dir, fr"Registo Diários\Registo de Gasoleo Diario\GASOLEO {current_year}\{current_month} -Gasoleo {month_name} {current_year}\1 -Gasoleo {current_year}.xlsx")
+adblue_file = os.path.join(base_dir, fr"Registo Diários\Registo de AdBlue Diario\Adblue {current_year}\{current_month} registo de AdBlue {month_name} {current_year}.xlsx")
 
 def safe_write(sheet, row, col, value):
     cell = sheet.cell(row=row, column=col)

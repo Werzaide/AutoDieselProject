@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['auto.py'],
+    ['src/auto.py'],
     pathex=[],
     binaries=[],
     datas=[],
