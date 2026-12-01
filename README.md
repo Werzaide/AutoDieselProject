@@ -1,69 +1,29 @@
 # AutoDieselProject
 
-Automação em Python para transferir transações de abastecimento para registos diários de gasóleo e AdBlue em Excel. O projeto foi desenvolvido para reduzir o trabalho manual de registo numa empresa.
+Python script that transfers fuel transactions from an Excel export into daily diesel and AdBlue logbooks. It groups consecutive diesel transactions for the same vehicle and handles merged cells and reserved rows in the destination templates.
 
-## Funcionalidades
+## Setup
 
-- Conversão de `Transactions.xls` para `Transactions.xlsx` através do Microsoft Excel.
-- Separação das transações por artigo (Diesel e AdBlue).
-- Extração de data/hora, matrícula, quilometragem e quantidade.
-- Agrupamento de abastecimentos consecutivos de gasóleo da mesma viatura.
-- Preenchimento de folhas de registo com células unidas e linhas reservadas.
-
-## Tecnologias
-
-Python, openpyxl, pywin32, Microsoft Excel e PyInstaller.
-
-## Instalação
-
-Requer Windows, Python 3 e Microsoft Excel instalado para a conversão de ficheiros XLS.
+Requires Windows, Python 3 and Microsoft Excel (for legacy XLS conversion).
 
 ```powershell
 git clone https://github.com/Werzaide/AutoDieselProject.git
 cd AutoDieselProject
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-## Utilização
-
-Define a pasta de trabalho da tua instalação (exemplo fictício):
-
-```powershell
-$env:AUTODIESEL_BASE_DIR = "C:\Registos"
+$env:AUTODIESEL_BASE_DIR = "C:\FuelLogs"
 .\.venv\Scripts\python.exe src\auto.py
 ```
 
-A pasta deve conter `Transactions.xls` ou `Transactions.xlsx` e as folhas de destino nas subpastas mensais descritas em [docs/WORKBOOKS.md](docs/WORKBOOKS.md). Os caminhos reais da empresa não são necessários no código.
+The working directory must contain the transaction export and the existing destination workbooks. See [workbook layout](docs/WORKBOOKS.md) for the required paths and columns.
 
-**Atenção:** a aplicação altera diretamente as folhas Excel existentes e pode substituir o XLSX convertido. Trabalha primeiro com cópias de teste, fecha as folhas abertas e confirma os resultados antes de usar registos reais. O código está adaptado a um layout específico; não é um importador genérico.
+The script edits the destination workbooks in place and may replace the converted XLSX file. Close the files in Excel and test on copies before using actual records. It selects the destination month and year from the current date; it does not filter transactions by date or prevent duplicate imports.
 
-## Estrutura
-
-```text
-AutoDieselProject/
-├── src/
-│   └── auto.py
-├── docs/
-│   └── WORKBOOKS.md
-├── auto.spec
-├── requirements.txt
-├── requirements-build.txt
-├── .gitignore
-└── README.md
-```
-
-## Compilar o executável
-
-A partir da raiz, em Windows:
+## Build a Windows executable
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
 .\.venv\Scripts\python.exe -m PyInstaller auto.spec
 ```
 
-O resultado fica em `dist/auto.exe`. As pastas geradas `build/` e `dist/` não são versionadas. O executável também necessita da variável de ambiente `AUTODIESEL_BASE_DIR` e dos ficheiros de trabalho.
-
-## Limitações
-
-A seleção de ficheiros de destino utiliza o mês e ano atuais. A origem deve conter apenas as transações que se pretende registar; o script não garante deduplicação de execuções ou filtragem automática por data. Os dados empresariais e os ficheiros Excel não devem ser publicados.
+Run `dist/auto.exe` with the same environment variable and workbook layout. Company workbooks and generated executables are not included.

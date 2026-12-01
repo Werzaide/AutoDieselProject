@@ -1,28 +1,28 @@
-# Formato dos ficheiros Excel
+# Workbook layout
 
-O diretório definido em `AUTODIESEL_BASE_DIR` contém:
+The directory specified by `AUTODIESEL_BASE_DIR` must contain:
 
-- `Transactions.xls` (convertido para `Transactions.xlsx`) ou o XLSX já disponível.
-- `Registo Diários/Registo de Gasoleo Diario/GASOLEO {ano}/{mês} -Gasoleo {nome do mês} {ano}/1 -Gasoleo {ano}.xlsx`.
-- `Registo Diários/Registo de AdBlue Diario/Adblue {ano}/{mês} registo de AdBlue {nome do mês} {ano}.xlsx`.
+- `Transactions.xls` (converted to `Transactions.xlsx`) or an existing XLSX export.
+- `Registo Diários/Registo de Gasoleo Diario/GASOLEO {year}/{month} -Gasoleo {month name} {year}/1 -Gasoleo {year}.xlsx`.
+- `Registo Diários/Registo de AdBlue Diario/Adblue {year}/{month} registo de AdBlue {month name} {year}.xlsx`.
 
-O número do mês não tem zero inicial. Os nomes dos meses são portugueses.
+The month number has no leading zero. Month names and directory names remain in Portuguese to match the existing workbooks.
 
-## Origem
+## Transaction export
 
-A folha ativa deve ter um cabeçalho `Article` e as seguintes colunas fixas (numeração Excel):
+The active worksheet must contain an `Article` header and these fixed Excel columns:
 
-| Coluna | Campo |
+| Column | Field |
 | --- | --- |
-| B | Data e hora |
-| L | Quantidade |
-| W | Veículo |
-| X | Quilometragem |
+| B | Date and time |
+| L | Quantity |
+| W | Vehicle |
+| X | Mileage |
 
-O processamento reconhece os valores de artigo `Diesel` e `AdBlue` e utiliza os primeiros oito caracteres do veículo.
+The supported article values are `Diesel` and `AdBlue`. The first eight characters of the vehicle field are used as its identifier.
 
-## Destinos
+## Destination workbooks
 
-Gasóleo: data em B4, registos a partir da linha 7; AdBlue: data em B2, registos a partir da linha 5. As colunas A, D, E e F recebem os campos de data, matrícula, quilometragem e quantidade. O gasóleo também utiliza G e H para detalhes. As linhas 30–35 e 59–64 são reservadas. A aplicação utiliza as folhas ativas; os modelos devem existir previamente.
+Diesel: date in B4, transactions starting at row 7. AdBlue: date in B2, transactions starting at row 5. Columns A, D, E and F contain date/time, vehicle registration, mileage and quantity. Diesel also uses G and H for transaction details. Rows 30–35 and 59–64 are reserved.
 
-Não alteres o formato dos modelos sem rever o código. Valida sempre com ficheiros fictícios antes de escrever nos registos de produção.
+The script uses the active worksheets. Templates must already exist. Test any layout changes on copies before updating actual records.
